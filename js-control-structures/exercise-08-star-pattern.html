@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 8: Star Pattern</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:700px;margin:30px auto;padding:0 15px}
+button{padding:8px 16px;font-size:15px;cursor:pointer}
+pre{background:#1e1e1e;color:#7CFC98;padding:15px;border-radius:6px;min-height:100px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>Exercise 8: Star Pattern</h1>
+<p>Click Run. Enter values in the prompt box when asked.</p>
+<button onclick="run()">Run</button> <a href="index.html">Back to all exercises</a>
+<pre id="out">Output will appear here...</pre>
+<script>
+function run() {
+  const out = document.getElementById("out");
+  out.textContent = "";
+  console.log = function () {
+    out.textContent += Array.from(arguments).join(" ") + "\n";
+  };
+  {
+  for (let i = 1; i <= 5; i++) {
+    let row = "";
+    for (let j = 1; j <= i; j++) {
+      row += "*";
+    }
+    console.log(row);
+  }
+  }
+}
+</script>
+</body>
+</html>

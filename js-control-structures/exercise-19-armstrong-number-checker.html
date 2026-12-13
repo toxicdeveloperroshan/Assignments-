@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 19: Armstrong Number Checker</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:700px;margin:30px auto;padding:0 15px}
+button{padding:8px 16px;font-size:15px;cursor:pointer}
+pre{background:#1e1e1e;color:#7CFC98;padding:15px;border-radius:6px;min-height:100px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>Exercise 19: Armstrong Number Checker</h1>
+<p>Click Run. Enter values in the prompt box when asked.</p>
+<button onclick="run()">Run</button> <a href="index.html">Back to all exercises</a>
+<pre id="out">Output will appear here...</pre>
+<script>
+function run() {
+  const out = document.getElementById("out");
+  out.textContent = "";
+  console.log = function () {
+    out.textContent += Array.from(arguments).join(" ") + "\n";
+  };
+  {
+  let n = Number(prompt("Enter a number:"));
+  let text = String(n);
+  let sum = 0;
+  for (let i = 0; i < text.length; i++) {
+    sum += Math.pow(Number(text[i]), text.length);
+  }
+  if (sum === n) {
+    console.log(n + " is an Armstrong number.");
+  } else {
+    console.log(n + " is not an Armstrong number.");
+  }
+  }
+}
+</script>
+</body>
+</html>
