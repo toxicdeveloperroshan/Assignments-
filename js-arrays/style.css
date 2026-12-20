@@ -1,0 +1,43 @@
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #eef1f6; margin: 0; padding: 20px; }
+.page-title { text-align: center; color: #222; }
+.card { max-width: 700px; margin: 20px auto; padding: 20px 25px; background: #f8f8f8; border: 1px solid #ddd; border-radius: 10px; }
+h2 { margin-top: 0; }
+input { padding: 7px; border: 1px solid #999; border-radius: 4px; width: 200px; margin: 4px 6px 4px 0; }
+button { padding: 8px 14px; background: #007bff; color: #fff; border: none; border-radius: 5px; cursor: pointer; margin: 4px 4px 4px 0; transition: background .2s, transform .2s; }
+button:hover { background: #0056b3; transform: translateY(-1px); }
+button.green { background: #198754; } button.green:hover { background: #12623d; }
+button.yellow { background: #ffc107; color: #000; } button.yellow:hover { background: #d9a406; }
+button.red { background: #dc3545; } button.red:hover { background: #a71d2a; }
+
+/* 1. To-do list */
+#taskList { list-style: none; padding: 0; }
+#taskList li { padding: 6px 0; }
+#taskList li button { padding: 4px 10px; margin-left: 8px; font-size: 13px; }
+#taskList li button:hover { background: #dc3545; }
+
+/* 2. Marks */
+.result-box { background: #fff; border: 1px solid #ddd; border-radius: 5px; padding: 10px 14px; line-height: 1.7; margin-top: 8px; }
+.message { color: #0056b3; margin: 6px 0; }
+.error { color: #dc3545; font-size: 14px; min-height: 18px; margin: 4px 0; }
+
+/* 3. Search + chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip { padding: 5px 12px; background: #e4e8ef; border-radius: 20px; font-size: 14px; }
+.chip.found { background: #ffe066; font-weight: bold; border: 2px solid #f59f00; }
+
+/* 4. Even / odd boxes */
+.box { background: #fff; border-radius: 6px; margin-top: 12px; padding: 8px 12px; border: 1px solid #ccc; }
+.box h4 { margin: 0 0 6px; }
+.blue-box { border-color: #0d6efd; } .green-box { border-color: #198754; } .yellow-box { border-color: #ffc107; }
+.two-boxes { display: flex; gap: 12px; flex-wrap: wrap; }
+.two-boxes .box { flex: 1; min-width: 200px; }
+
+/* 5. Names list */
+.striped { list-style: none; padding: 0; margin-top: 10px; border: 1px solid #ddd; border-radius: 5px; overflow: hidden; }
+.striped li { padding: 9px 14px; }
+.striped li:nth-child(odd) { background: #fff; }
+.striped li:nth-child(even) { background: #e8f1ff; }
+.striped li:hover { background: #cfe2ff; cursor: pointer; }
+
+@media (max-width: 500px) { input { width: 100%; } }

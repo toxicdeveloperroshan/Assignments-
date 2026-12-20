@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. To-Do List Manager -->
+<div class="card">
+  <h2>1. To-Do List Manager</h2>
+  <input type="text" id="taskInput" placeholder="Enter a task">
+  <button onclick="addTask()">Add Task</button>
+  <button onclick="clearTasks()">Clear All</button>
+  <ul id="taskList"></ul>
+</div>
+
+<!-- 2. Student Marks Calculator -->
+<div class="card">
+  <h2>2. Student Marks Calculator</h2>
+  <input type="number" id="markInput" placeholder="Enter a mark">
+  <button onclick="addMark()">Add Mark</button>
+  <button onclick="calculateMarks()">Calculate</button>
+  <button onclick="resetMarks()">Reset</button>
+  <p id="markMessage" class="message"></p>
+  <div id="markResult" class="result-box">No marks added yet.</div>
+</div>
+
+<!-- 3. Search in an Array -->
+<div class="card">
+  <h2>3. Search in an Array</h2>
+  <input type="text" id="searchInput" placeholder="Search a car name">
+  <button onclick="searchItem()">Search</button>
+  <div id="searchArray" class="chips"></div>
+  <p id="searchMessage" class="message"></p>
+</div>
+
+<!-- 4. Filter Even and Odd Numbers -->
+<div class="card">
+  <h2>4. Even and Odd Number Filter</h2>
+  <input type="text" id="numInput" placeholder="Enter a whole number">
+  <button onclick="addNumber()">Add Number</button>
+  <p id="numError" class="error"></p>
+  <button class="green" onclick="showEven()">Show Even</button>
+  <button class="yellow" onclick="showOdd()">Show Odd</button>
+  <button class="red" onclick="clearNumbers()">Clear</button>
+  <div class="box blue-box"><h4>Original Array</h4><div id="allNumbers" class="chips"></div></div>
+  <div class="two-boxes">
+    <div class="box green-box"><h4>Even Numbers</h4><div id="evenNumbers" class="chips"></div></div>
+    <div class="box yellow-box"><h4>Odd Numbers</h4><div id="oddNumbers" class="chips"></div></div>
+  </div>
+</div>
+
+<!-- 5. Sort Names Alphabetically -->
+<div class="card">
+  <h2>5. Sort Names Alphabetically</h2>
+  <input type="text" id="nameInput" placeholder="Enter a name">
+  <button onclick="addName()">Add Name</button>
+  <button onclick="sortNames()">Sort</button>
+  <button onclick="resetNames()">Reset</button>
+  <ul id="nameList" class="striped"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
