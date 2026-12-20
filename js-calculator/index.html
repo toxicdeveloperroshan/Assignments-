@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator in JavaScript</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;margin:0;display:flex;justify-content:center;align-items:center;background:#1f2a40}
+.calc{width:300px;background:#10151f;padding:18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.display{background:#e8eef7;border-radius:8px;padding:10px;text-align:right;margin-bottom:14px;min-height:70px}
+#history{font-size:14px;color:#666;min-height:18px}
+#result{font-size:30px;font-weight:bold;overflow:hidden}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{padding:16px 0;font-size:18px;border:none;border-radius:8px;background:#2d3a55;color:#fff;cursor:pointer}
+button:hover{opacity:.85}
+.op{background:#ff9800}
+.clear{background:#e53935}
+.equal{background:#43a047;grid-column:span 2}
+</style>
+</head>
+<body>
+<div class="calc">
+  <div class="display">
+    <div id="history"></div>
+    <div id="result">0</div>
+  </div>
+  <div class="buttons">
+    <button class="clear" onclick="clearAll()">C</button>
+    <button onclick="deleteLast()">DEL</button>
+    <button class="op" onclick="chooseOperator('%')">%</button>
+    <button class="op" onclick="chooseOperator('/')">÷</button>
+    <button onclick="addNumber('7')">7</button>
+    <button onclick="addNumber('8')">8</button>
+    <button onclick="addNumber('9')">9</button>
+    <button class="op" onclick="chooseOperator('*')">×</button>
+    <button onclick="addNumber('4')">4</button>
+    <button onclick="addNumber('5')">5</button>
+    <button onclick="addNumber('6')">6</button>
+    <button class="op" onclick="chooseOperator('-')">−</button>
+    <button onclick="addNumber('1')">1</button>
+    <button onclick="addNumber('2')">2</button>
+    <button onclick="addNumber('3')">3</button>
+    <button class="op" onclick="chooseOperator('+')">+</button>
+    <button onclick="addNumber('0')">0</button>
+    <button onclick="addNumber('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+</div>
+<script>
+let current = "0";
+let previous = "";
+let operator = "";
+let justCalculated = false;
+
+const resultBox = document.getElementById("result");
+const historyBox = document.getElementById("history");
+
+function updateDisplay() {
+  resultBox.textContent = current;
+  historyBox.textContent = previous + " " + (operator === "*" ? "×" : operator === "/" ? "÷" : operator);
+}
+
+function addNumber(num) {
+  if (justCalculated) {
+    current = "0";
+    justCalculated = false;
+  }
+  if (num === "." && current.includes(".")) return;
+  if (current === "0" && num !== ".") {
+    current = num;
+  } else {
+    current += num;
+  }
+  updateDisplay();
+}
+
+function chooseOperator(op) {
+  if (previous !== "" && operator !== "" && !justCalculated && current !== "") {
+    calculate();
+  }
+  operator = op;
+  previous = current;
+  current = "0";
+  justCalculated = false;
+  updateDisplay();
+}
+
+function calculate() {
+  if (operator === "" || previous === "") return;
+  let a = parseFloat(previous);
+  let b = parseFloat(current);
+  let answer;
+
+  if (operator === "+") {
+    answer = a + b;
+  } else if (operator === "-") {
+    answer = a - b;
+  } else if (operator === "*") {
+    answer = a * b;
+  } else if (operator === "/") {
+    if (b === 0) {
+      resultBox.textContent = "Cannot divide by 0";
+      current = "0";
+      previous = "";
+      operator = "";
+      historyBox.textContent = "";
+      return;
+    }
+    answer = a / b;
+  } else if (operator === "%") {
+    answer = a % b;
+  }
+
+  current = String(Math.round(answer * 100000000) / 100000000);
+  previous = "";
+  operator = "";
+  justCalculated = true;
+  updateDisplay();
+}
+
+function clearAll() {
+  current = "0";
+  previous = "";
+  operator = "";
+  justCalculated = false;
+  updateDisplay();
+}
+
+function deleteLast() {
+  if (justCalculated) return;
+  current = current.length > 1 ? current.slice(0, -1) : "0";
+  updateDisplay();
+}
+
+// Keyboard support
+document.addEventListener("keydown", function (e) {
+  if (e.key >= "0" && e.key <= "9" || e.key === ".") addNumber(e.key);
+  else if (["+", "-", "*", "/", "%"].includes(e.key)) chooseOperator(e.key);
+  else if (e.key === "Enter" || e.key === "=") calculate();
+  else if (e.key === "Backspace") deleteLast();
+  else if (e.key === "Escape") clearAll();
+});
+</script>
+</body>
+</html>
