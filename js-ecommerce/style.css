@@ -1,0 +1,31 @@
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #f2f4f8; color: #222; }
+.navbar { display: flex; justify-content: space-between; align-items: center; background: #1f2a40; color: #fff; padding: 14px 30px; position: sticky; top: 0; z-index: 10; }
+.navbar h1 { margin: 0; font-size: 24px; }
+.cart-link { color: #fff; text-decoration: none; background: #ff9800; padding: 8px 16px; border-radius: 20px; }
+.container { max-width: 1100px; margin: 25px auto; padding: 0 15px; display: grid; grid-template-columns: 2fr 1fr; gap: 25px; align-items: start; }
+.filters { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+.filters input, .filters select { padding: 10px; border: 1px solid #bbb; border-radius: 6px; flex: 1; min-width: 150px; }
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+.product { background: #fff; border-radius: 10px; padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.1); transition: transform .3s, box-shadow .3s; }
+.product:hover { transform: translateY(-6px); box-shadow: 0 8px 18px rgba(0,0,0,.18); }
+.product img { width: 100%; border-radius: 8px; }
+.product h3 { margin: 10px 0 4px; font-size: 16px; }
+.category { color: #777; font-size: 13px; }
+.price { color: #e91e63; font-weight: bold; font-size: 18px; margin: 8px 0; }
+.btn { padding: 9px 16px; background: #007bff; color: #fff; border: none; border-radius: 6px; cursor: pointer; transition: background .2s; }
+.btn:hover { background: #0056b3; }
+.btn.red { background: #dc3545; }
+.btn.red:hover { background: #a71d2a; }
+.cart { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.1); position: sticky; top: 80px; }
+.cart h2 { margin-top: 0; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 8px 0; gap: 8px; }
+.cart-item small { color: #777; }
+.qty button { width: 26px; height: 26px; border: none; background: #e4e8ef; border-radius: 4px; cursor: pointer; }
+.qty button:hover { background: #cfd6e4; }
+.remove { background: none; border: none; color: #dc3545; cursor: pointer; font-size: 18px; }
+.total { font-size: 20px; font-weight: bold; }
+.order-message { color: #198754; font-weight: bold; }
+.empty { color: #777; }
+.footer { text-align: center; padding: 18px; background: #1f2a40; color: #ccc; margin-top: 30px; }
+@media (max-width: 800px) { .container { grid-template-columns: 1fr; } .cart { position: static; } }

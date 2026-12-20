@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Ecommerce</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <h1>ShopEasy</h1>
+  <a href="#cart" class="cart-link">Cart (<span id="cartCount">0</span>)</a>
+</header>
+
+<main class="container">
+  <section>
+    <div class="filters">
+      <input type="text" id="searchBox" placeholder="Search products..." oninput="showProducts()">
+      <select id="categoryBox" onchange="showProducts()">
+        <option value="All">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Home">Home</option>
+      </select>
+    </div>
+    <div id="productList" class="products"></div>
+  </section>
+
+  <section id="cart" class="cart">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <p class="total">Total: Rs. <span id="cartTotal">0</span></p>
+    <button class="btn" onclick="checkout()">Checkout</button>
+    <button class="btn red" onclick="clearCart()">Clear Cart</button>
+    <p id="orderMessage" class="order-message"></p>
+  </section>
+</main>
+
+<footer class="footer">&copy; 2026 ShopEasy | Simple Ecommerce Assignment</footer>
+<script src="script.js"></script>
+</body>
+</html>
